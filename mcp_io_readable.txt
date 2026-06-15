@@ -1,0 +1,201 @@
+========================================
+MCP Communication Log (Human Readable)
+========================================
+
+--- [Line 1] Initialize Request ---
+Input:
+{
+  "method": "initialize",
+  "params": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {},
+    "clientInfo": {
+      "name": "Cline",
+      "version": "3.83.0"
+    }
+  },
+  "jsonrpc": "2.0",
+  "id": 0
+}
+
+--- [Line 2] Initialize Response ---
+Output:
+{
+  "jsonrpc": "2.0",
+  "id": 0,
+  "result": {
+    "protocolVersion": "2025-11-25",
+    "capabilities": {
+      "experimental": {},
+      "prompts": { "listChanged": false },
+      "resources": { "subscribe": false, "listChanged": false },
+      "tools": { "listChanged": false }
+    },
+    "serverInfo": {
+      "name": "weather",
+      "version": "1.27.2"
+    }
+  }
+}
+
+--- [Line 3] Initialized Notification ---
+Input:
+{
+  "method": "notifications/initialized",
+  "jsonrpc": "2.0"
+}
+
+--- [Lines 4-5] List Tools ---
+Input:
+{
+  "method": "tools/list",
+  "jsonrpc": "2.0",
+  "id": 1
+}
+
+Output:
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "tools": [
+      {
+        "name": "get_alerts",
+        "description": "Get weather alerts for a US state.\n\nArgs:\n    state: Two-letter US state code (e.g. CA, NY)\n",
+        "inputSchema": {
+          "properties": { "state": { "title": "State", "type": "string" } },
+          "required": ["state"],
+          "title": "get_alertsArguments",
+          "type": "object"
+        }
+      },
+      {
+        "name": "get_forecast",
+        "description": "Get weather forecast for a location.\n\nArgs:\n    latitude: Latitude of the location\n    longitude: Longitude of the location\n",
+        "inputSchema": {
+          "properties": {
+            "latitude": { "title": "Latitude", "type": "number" },
+            "longitude": { "title": "Longitude", "type": "number" }
+          },
+          "required": ["latitude", "longitude"],
+          "title": "get_forecastArguments",
+          "type": "object"
+        }
+      }
+    ]
+  }
+}
+
+--- [Lines 6-7] List Resources ---
+Input:
+{
+  "method": "resources/list",
+  "jsonrpc": "2.0",
+  "id": 2
+}
+
+Output:
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "result": { "resources": [] }
+}
+
+--- [Lines 8-9] List Resource Templates ---
+Input:
+{
+  "method": "resources/templates/list",
+  "jsonrpc": "2.0",
+  "id": 3
+}
+
+Output:
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": { "resourceTemplates": [] }
+}
+
+--- [Lines 10-11] List Prompts ---
+Input:
+{
+  "method": "prompts/list",
+  "jsonrpc": "2.0",
+  "id": 4
+}
+
+Output:
+{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "result": { "prompts": [] }
+}
+
+========================================
+Core Query: New York Weather Forecast
+========================================
+
+--- [Line 12] Call get_forecast Tool ---
+Input:
+{
+  "method": "tools/call",
+  "params": {
+    "name": "get_forecast",
+    "arguments": {
+      "latitude": 40.7128,
+      "longitude": -74.006
+    }
+  },
+  "jsonrpc": "2.0",
+  "id": 5
+}
+
+--- [Line 13] Forecast Result ---
+Output:
+{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "
+
+Today:
+Temperature: 84°F
+Wind: 5 to 18 mph SW
+Forecast: Partly sunny. High near 84, with temperatures falling to around 81 in the afternoon. Southwest wind 5 to 18 mph.
+
+---
+
+Tonight:
+Temperature: 66°F
+Wind: 13 to 18 mph SW
+Forecast: Showers and thunderstorms between 8pm and 5am. Mostly cloudy. Low around 66, with temperatures rising to around 71 overnight. Southwest wind 13 to 18 mph. Chance of precipitation is 80%. New rainfall amounts between a quarter and half of an inch possible.
+
+---
+
+Monday:
+Temperature: 75°F
+Wind: 12 to 17 mph NW
+Forecast: Sunny, with a high near 75. Northwest wind 12 to 17 mph.
+
+---
+
+Monday Night:
+Temperature: 62°F
+Wind: 6 to 14 mph NW
+Forecast: Mostly clear, with a low around 62. Northwest wind 6 to 14 mph.
+
+---
+
+Tuesday:
+Temperature: 73°F
+Wind: 3 to 13 mph SW
+Forecast: Sunny, with a high near 73. Southwest wind 3 to 13 mph.
+"
+      }
+    ],
+    "isError": false
+  }
+}
